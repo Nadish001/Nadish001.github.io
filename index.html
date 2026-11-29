@@ -6,6 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Nadish K | Portfolio</title>
 
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("portfolio-theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (error) {
+        console.warn("Could not read saved theme preference; using system settings.", error);
+      }
+    </script>
+
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
@@ -15,122 +26,139 @@
   </head>
 
   <body>
-    <div class="head">
+    <header class="head">
       <div class="con">
         <div class="d1">
-          <p>Nadish <span>K.</span></p>
+          <a href="#home" aria-label="Nadish K home">Nadish <span>K.</span></a>
         </div>
 
-        <div class="d2">
-          <a href="#home">Home</a>
+        <nav class="d2" aria-label="Main navigation">
+          <a href="#home" aria-current="location">Home</a>
           <a href="#about">About</a>
-          <a href="#expertise">Expertise</a>
           <a href="#skills">Skills</a>
           <a href="#projects">Projects</a>
           <a href="#certifications">Certifications</a>
           <a href="#contact">Contact</a>
-        </div>
+        </nav>
 
         <div class="d3">
           <div class="lin">
-            <a href="https://github.com/Nadish001" target="_blank">
+            <a href="https://github.com/Nadish001" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
               <i class="fa-brands fa-github"></i>
             </a>
-            <a href="https://www.linkedin.com/in/nadishk0077/" target="_blank">
+            <a href="https://www.linkedin.com/in/nadishk0077/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
               <i class="fa-brands fa-linkedin"></i>
             </a>
+            <button
+              class="theme-toggle"
+              type="button"
+              aria-label="Toggle color theme"
+              aria-pressed="false"
+              title="Switch to dark theme"
+            >
+              <i class="fa-solid fa-moon" aria-hidden="true"></i>
+            </button>
             <a class="work" href="#contact">Let's work</a>
           </div>
         </div>
       </div>
-    </div>
+    </header>
 
-    <div class="home">
+    <main>
+    <section class="home" id="home">
       <div class="homecon">
         <div class="intro">
-          <p class="small">HELLO, I'M</p>
-          <h1>Nadish <span>K.</span></h1>
-          <h2>Computer Science Engineer</h2>
+          <p class="small"><span class="availability"></span> SOFTWARE ENGINEER · FRESHER</p>
+          <h1>Hi, I'm <span>Nadish K.</span></h1>
+          <h2>Python &amp; Django Developer</h2>
           <p class="desc">
-            Interested in Artificial Intelligence, Data Analytics,
-            and Web Development. I enjoy building intelligent,
-            user-focused applications that solve real-world problems.
+            Computer Science graduate building Python web applications and practical AI
+            systems with Django, Flask, REST APIs, and PostgreSQL.
           </p>
 
           <div class="buttons">
-            <a href="#projects" class="btn">View My Projects</a>
-            <a href="#contact" class="btn btn2">Contact Me</a>
+            <a href="#projects" class="btn">Explore my work <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="#contact" class="btn btn2">Get in touch</a>
+            <a href="Nadish_K_Resume.pdf" class="btn btn2" download>
+              <i class="fa-solid fa-download"></i> Download Resume
+            </a>
           </div>
           <div class="social">
-            <a href="https://github.com/Nadish001" target="_blank">
+            <a href="https://github.com/Nadish001" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
               <i class="fa-brands fa-github"></i>
             </a>
-            <a href="https://www.linkedin.com/in/nadishk0077/" target="_blank">
+            <a href="https://www.linkedin.com/in/nadishk0077/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
               <i class="fa-brands fa-linkedin"></i>
             </a>
           </div>
         </div>
         <div class="profile">
-          <div class="profilebox">
-            <i class="fa-solid fa-code"></i>
-            <h2>AI & Web Development</h2>
-            <p>Learning, Building, Improving</p>
+          <div class="profilebox" aria-label="Python, Django, and AI developer">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="profilemark"><i class="fa-solid fa-terminal"></i></div>
+            <span class="float-tag tag-python"><i class="fa-brands fa-python"></i> Python</span>
+            <span class="float-tag tag-django"><i class="fa-solid fa-layer-group"></i> Django</span>
+            <span class="float-tag tag-ai"><i class="fa-solid fa-brain"></i> AI / ML</span>
+            <p>Curious mind. <strong>Builder's mindset.</strong></p>
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="section about" id="about">
-      <p class="small">GET TO KNOW ME</p>
-      <h1>About <span>Me</span></h1>
+    <section class="section about" id="about">
+      <div class="section-heading">
+        <p class="small">ABOUT ME</p>
+        <h1>Python development with a <span>full-stack mindset</span></h1>
+      </div>
       <div class="aboutcon">
         <div class="aboutbox">
-          <i class="fa-solid fa-graduation-cap"></i>
-          <h3>Education</h3>
-          <p>B.Tech in Computer Science and Engineering</p>
+          <div class="abouticon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <p class="card-eyebrow">EDUCATION</p>
+          <h3>B.Tech, Computer Science</h3>
           <p>Vimal Jyothi Engineering College</p>
-          <p>2022 - 2026</p>
-          <p>CGPA: 7.61</p>
+          <div class="education-meta"><span>2022 — 2026</span><strong>CGPA 7.61</strong></div>
         </div>
 
         <div class="abouttext">
-          <h2>Building ideas into applications</h2>
-          <p>I am a Computer Science and Engineering graduate with an
-            interest in Artificial Intelligence, Data Analytics,
-            Machine Learning, and Web Development.</p>
-          <p>My project experience includes a Unified Deepfake Detection
-            System for Multimedia Content and a system to detect stress
-            in IT employees using facial expression data.</p>
-          <p>I also completed a Full Stack Developer internship at
-            Techcake, where I worked on building and testing frontend
-            and backend features and used Git for version control.</p>
+          <h2>From clear requirements to maintainable applications.</h2>
+          <p>I'm a 2026 Computer Science graduate focused on Python web development. I enjoy building complete applications, from REST APIs and SQL databases to the user interface.</p>
+          <p>My experience includes a full-stack internship at Techcake and leading two team projects, including a multimodal deepfake detection system that analyzes audio and video.</p>
+          <div class="about-points">
+            <span><i class="fa-solid fa-check"></i> Full-stack Python development</span>
+            <span><i class="fa-solid fa-check"></i> Team leadership</span>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="section expertise" id="expertise">
-      <p class="small">WHAT I AM INTERESTED IN</p>
-      <h1>My <span>Expertise</span></h1>
+    <section class="section expertise" id="expertise">
+      <div class="section-heading">
+        <p class="small">WHAT I WORK ON</p>
+        <h1>Web applications &amp; <span>applied AI</span></h1>
+      </div>
       <div class="expertcon">
         <div class="expertbox">
           <i class="fa-solid fa-brain"></i>
           <h3>Artificial Intelligence</h3>
-          <p>Exploring machine learning, CNN models, and deep learningapplications through practical projects.</p>
+          <p>Building media-analysis projects with computer vision, CNNs, and Vision Transformers, including audio-video deepfake detection.</p>
         </div>
 
         <div class="expertbox">
           <i class="fa-solid fa-laptop-code"></i>
           <h3>Web Development</h3>
-          <p>Building frontend and backend features using web technologies and Python frameworks.</p>
+          <p>Developing full-stack features with Python, Django, Flask, REST APIs, and SQL databases.</p>
         </div>
       </div>
-    </div>
+    </section>
 
 
 
-    <div class="section skills" id="skills">
-      <p class="small">MY TECHNICAL TOOLKIT</p>
-      <h1>My <span>Skills</span></h1>
+    <section class="section skills" id="skills">
+      <div class="section-heading">
+        <p class="small">TECHNICAL SKILLS</p>
+        <h1>Tools for building <span>and shipping</span></h1>
+      </div>
       <div class="skillcon">
         <div class="skillbox">
           <h3><i class="fa-solid fa-code"></i> Programming Languages</h3>
@@ -138,27 +166,34 @@
             <span>Python</span>
             <span>C</span>
             <span>SQL</span>
+            <span>JavaScript</span>
           </div>
         </div>
         <div class="skillbox">
-          <h3><i class="fa-solid fa-globe"></i> Web Technologies</h3>
+          <h3><i class="fa-solid fa-globe"></i> Web &amp; Backend</h3>
           <div class="skillitems">
             <span>HTML</span>
             <span>CSS</span>
             <span>JavaScript</span>
             <span>Flask</span>
             <span>Django</span>
+            <span>REST APIs</span>
           </div>
         </div>
 
         <div class="skillbox">
-          <h3><i class="fa-solid fa-screwdriver-wrench"></i> Tools & Platforms</h3>
+          <h3><i class="fa-solid fa-screwdriver-wrench"></i> Tools &amp; AI Libraries</h3>
           <div class="skillitems">
             <span>Git</span>
             <span>VS Code</span>
+            <span>Postman</span>
+            <span>GitHub</span>
             <span>Jupyter Notebook</span>
-            <span>Google Cloud</span>
-            <span>MySQL</span>
+            <span>PostgreSQL</span>
+            <span>TensorFlow</span>
+            <span>Keras</span>
+            <span>OpenCV</span>
+            <span>Librosa</span>
           </div>
         </div>
 
@@ -169,24 +204,27 @@
             <span>Data Structures</span>
             <span>OOP</span>
             <span>Networking</span>
+            <span>DBMS</span>
+            <span>MVC</span>
+            <span>Vision Transformers</span>
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="section projects" id="projects">
-      <p class="small">SOME THINGS I HAVE BUILT</p>
-      <h1>My <span>Projects</span></h1>
+    <section class="section projects" id="projects">
+      <div class="section-heading">
+        <p class="small">SELECTED PROJECTS</p>
+        <h1>What I’ve <span>built</span></h1>
+      </div>
       <div class="projectcon">
         <div class="projectbox">
           <div class="projecticon">
             <i class="fa-solid fa-face-smile"></i>
           </div>
-          <p class="projectno">PROJECT 01</p>
-          <h2>Stress Detection in IT Employees</h2>
-          <p>Built a CNN-based system that detects stress in IT
-            employees using facial expression data captured through
-            a webcam.</p>
+          <p class="projectno">PROJECT 01 · FEB–MAY 2025</p>
+          <h2>System to Detect Stress in IT Employees</h2>
+          <p>Led a team building a CNN-based system that analyzes facial expressions in images and video, with a Flask interface for real-time predictions.</p>
 
           <div class="tags">
             <span>CNN</span>
@@ -194,18 +232,23 @@
             <span>HTML</span>
             <span>CSS</span>
           </div>
+          <span class="project-cta">Team Leader <i class="fa-solid fa-arrow-right"></i></span>
         </div>
 
-        <div class="projectbox">
+        <a
+          class="projectbox projectlink"
+          href="https://github.com/Nadish001/fake-video-and-audio-detection"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="View Unified Deepfake Detection System on GitHub"
+        >
           <div class="projecticon">
             <i class="fa-solid fa-shield-halved"></i>
           </div>
-          <p class="projectno">PROJECT 02</p>
-          <h2>Unified Deepfake Detection System</h2>
+          <p class="projectno">PROJECT 02 · JUN 2025–JAN 2026</p>
+          <h2>Unified Deepfake Detection System for Multimedia Content</h2>
           <p>
-            Built a multimodal deepfake detection system that
-            analyzes audio and video using deep learning models
-            to identify potentially manipulated media.
+            Led a team building a multimodal pipeline that analyzes audio and video with CNNs and Vision Transformers to classify potentially manipulated media.
           </p>
           <div class="tags">
             <span>Python</span>
@@ -219,47 +262,61 @@
             <span>Librosa</span>
             <span>Flask</span>
           </div>
+          <span class="project-cta">View on GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section certifications" id="certifications">
+      <div class="section-heading">
+        <p class="small">EXPERIENCE &amp; PROFESSIONAL DEVELOPMENT</p>
+        <h1>Experience, certifications <span>&amp; learning</span></h1>
+      </div>
+      <div class="cert-list">
+        <div class="certbox experience-cert">
+          <i class="fa-solid fa-briefcase"></i>
+          <div>
+            <h3>Full-Stack Developer Intern</h3>
+            <p>Techcake · 1 month</p>
+            <p class="cert-description">Built and tested frontend and backend features with the engineering team and used Git for version control.</p>
+          </div>
         </div>
+        <div class="certbox"><i class="fa-solid fa-award"></i><div><h3>Machine Learning Foundation Certification</h3><p>Infosys Springboard · Jun 2025</p></div></div>
+        <div class="certbox"><i class="fa-solid fa-award"></i><div><h3>Explore Machine Learning using Python</h3><p>Infosys Springboard · May 2025</p></div></div>
+        <div class="certbox"><i class="fa-solid fa-award"></i><div><h3>Networking and Web Technology</h3><p>Infosys Springboard · May 2025</p></div></div>
+        <div class="certbox"><i class="fa-solid fa-award"></i><div><h3>Artificial Intelligence</h3><p>Smarted · Aug 2025</p></div></div>
       </div>
-    </div>
+    </section>
 
-    <div class="section certifications" id="certifications">
-      <p class="small">MY LEARNING JOURNEY</p>
-      <h1>Certifications & <span>Learning</span></h1>
-      <div class="certbox">
-        <i class="fa-solid fa-certificate"></i>
-        <h3>Continuous Learning</h3>
-        <p>I am interested in developing my skills in Artificial
-          Intelligence, Data Analytics, Machine Learning, and
-          Full Stack Development.</p>
+
+    <section class="section contact" id="contact">
+      <div class="section-heading">
+        <p class="small">OPEN TO ENTRY-LEVEL OPPORTUNITIES</p>
+        <h1>Let’s <span>connect</span></h1>
       </div>
-    </div>
-
-
-    <div class="section contact" id="contact">
-      <p class="small">LET'S CONNECT</p>
-      <h1>Contact <span>Me</span></h1>
+      <p class="contactdesc">I’m a 2026 Computer Science graduate looking to contribute to Python web development and applied AI projects.</p>
 
       <div class="contactcon">
         <a href="mailto:nadishk06@gmail.com" class="contactbox">
           <i class="fa-solid fa-envelope"></i>
           <div>
             <h3>Email</h3>
-            <p>n-------@gmail.com</p>
+            <p>nadishk06@gmail.com</p>
           </div>
         </a>
 
-        <a href="tel:8590175077" class="contactbox">
-          <i class="fa-solid fa-phone"></i>
+        <div class="contactbox">
+          <i class="fa-solid fa-location-dot"></i>
           <div>
-            <h3>Phone</h3>
-            <p>********77</p>
+            <h3>Location</h3>
+            <p>Kannur, Kerala, India</p>
           </div>
-        </a>
+        </div>
 
         <a
           href="https://www.linkedin.com/in/nadishk0077/"
           target="_blank"
+          rel="noopener noreferrer"
           class="contactbox"
         >
           <i class="fa-brands fa-linkedin"></i>
@@ -271,6 +328,7 @@
 
         <a href="https://github.com/Nadish001"
           target="_blank"
+          rel="noopener noreferrer"
           class="contactbox"
         >
           <i class="fa-brands fa-github"></i>
@@ -280,11 +338,14 @@
           </div>
         </a>
       </div>
-    </div>
+    </section>
+    </main>
 
 
     <div class="footer">
-      <p>by<span>Nadish K.</span></p>
+      <p>&copy; 2026 <span>Nadish K.</span> · Software Engineer (Fresher)</p>
+      <a href="#home">Back to top <i class="fa-solid fa-arrow-up"></i></a>
     </div>
+    <script src="script.js"></script>
   </body>
 </html>
