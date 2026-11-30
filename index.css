@@ -132,7 +132,6 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 90px;
 }
 
 body {
@@ -748,7 +747,8 @@ a:focus-visible {
 .projectcon {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  align-items: stretch;
+  gap: 14px;
 }
 
 .projectbox {
@@ -756,7 +756,7 @@ a:focus-visible {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 28px;
+  padding: 24px;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--paper);
@@ -799,6 +799,7 @@ a:focus-visible {
 }
 
 .projectbox h2 {
+  min-height: 4.2em;
   margin-bottom: 10px;
   font: 700 19px/1.4 'Manrope', sans-serif;
 }
@@ -811,11 +812,13 @@ a:focus-visible {
 }
 
 .tags {
-  margin-top: auto;
+  gap: 6px;
+  margin-top: 0;
+  margin-bottom: 20px;
 }
 
 .tags span {
-  padding: 5px 8px;
+  padding: 5px 6px;
   font-size: 10px;
 }
 
@@ -823,7 +826,7 @@ a:focus-visible {
   display: flex;
   width: 100%;
   justify-content: space-between;
-  margin-top: 22px;
+  margin-top: auto;
   padding-top: 15px;
   border-top: 1px solid var(--line);
   color: var(--blue);
@@ -860,6 +863,8 @@ a:focus-visible {
   border: 1px solid var(--line);
   border-radius: 9px;
   background: var(--white);
+  color: var(--ink);
+  text-decoration: none;
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
@@ -891,6 +896,74 @@ a:focus-visible {
 .certbox p {
   color: var(--muted);
   font-size: 11px;
+}
+
+.pdf-viewer {
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  z-index: 11;
+  width: min(1100px, 96vw);
+  height: min(calc(100vh - 96px), 900px);
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  transform: translateX(-50%);
+}
+
+.pdf-viewer[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.pdf-viewer::backdrop {
+  background: rgba(7, 12, 22, 0.78);
+  backdrop-filter: blur(3px);
+}
+
+.pdf-viewer-header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.pdf-viewer-header h2 {
+  min-width: 0;
+  font: 700 15px/1.4 'Manrope', sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.pdf-viewer-close {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  flex: 0 0 38px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.pdf-viewer-frame {
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  border: 0;
+  background: #fff;
 }
 
 .contact {
@@ -1013,6 +1086,15 @@ a:focus-visible {
 }
 
 @media (max-width: 760px) {
+  .pdf-viewer {
+    top: 105px;
+    width: 100vw;
+    height: calc(100vh - 125px);
+    height: calc(100dvh - 125px);
+    border: 0;
+    border-radius: 0;
+  }
+
   .con {
     min-height: auto;
     flex-wrap: wrap;
@@ -1086,6 +1168,7 @@ a:focus-visible {
   .section {
     padding-top: 70px;
     padding-bottom: 70px;
+    scroll-margin-top: 105px;
   }
 }
 
