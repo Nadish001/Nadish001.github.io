@@ -1,7 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
-
 :root {
   color-scheme: light;
+  --header-offset: 80px;
   --ink: #17243b;
   --muted: #65748a;
   --paper: #f6f8fc;
@@ -513,7 +512,7 @@ a:focus-visible {
 .section {
   width: 100%;
   padding: 92px max(7%, calc((100% - 1060px) / 2));
-  scroll-margin-top: 78px;
+  scroll-margin-top: var(--header-offset);
 }
 
 .section-heading {
@@ -900,11 +899,11 @@ a:focus-visible {
 
 .pdf-viewer {
   position: fixed;
-  top: 80px;
+  top: var(--header-offset);
   left: 50%;
   z-index: 11;
   width: min(1100px, 96vw);
-  height: min(calc(100vh - 96px), 900px);
+  height: min(calc(100vh - var(--header-offset) - 16px), 900px);
   max-width: none;
   max-height: none;
   margin: 0;
@@ -1085,14 +1084,29 @@ a:focus-visible {
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 1100px) {
+  .d2 {
+    gap: 14px;
+  }
+
+  .d2 a {
+    padding-right: 6px;
+    padding-left: 6px;
+    font-size: 12px;
+  }
+
   .pdf-viewer {
-    top: 105px;
     width: 100vw;
-    height: calc(100vh - 125px);
-    height: calc(100dvh - 125px);
+    height: calc(100vh - var(--header-offset) - 16px);
+    height: calc(100dvh - var(--header-offset) - 16px);
     border: 0;
     border-radius: 0;
+  }
+}
+
+@media (max-width: 950px) {
+  :root {
+    --header-offset: 114px;
   }
 
   .con {
@@ -1105,8 +1119,8 @@ a:focus-visible {
   .d2 {
     order: 3;
     width: 100%;
-    justify-content: flex-start;
-    gap: 18px;
+    justify-content: center;
+    gap: 15px;
     overflow-x: auto;
     padding: 4px 0;
     scrollbar-width: none;
@@ -1119,7 +1133,9 @@ a:focus-visible {
   .d2 a {
     flex: 0 0 auto;
   }
+}
 
+@media (max-width: 760px) {
   .home {
     min-height: 0;
     padding: 70px 0 55px;
@@ -1168,7 +1184,28 @@ a:focus-visible {
   .section {
     padding-top: 70px;
     padding-bottom: 70px;
-    scroll-margin-top: 105px;
+  }
+}
+
+@media (max-width: 520px) {
+  .d2 {
+    gap: 2px;
+  }
+
+  .d2 a {
+    padding: 7px 5px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 360px) {
+  .d2 {
+    gap: 0;
+  }
+
+  .d2 a {
+    padding: 6px 3px;
+    font-size: 10px;
   }
 }
 
@@ -1188,15 +1225,6 @@ a:focus-visible {
 
   .con {
     width: 90%;
-  }
-
-  .d2 {
-    gap: 2px;
-  }
-
-  .d2 a {
-    padding: 7px 5px;
-    font-size: 11px;
   }
 
   .homecon {

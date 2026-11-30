@@ -27,11 +27,41 @@ if (revealTargets.length && !prefersReducedMotion && "IntersectionObserver" in w
 }
 
 const navLinks = document.querySelectorAll(".d2 a[href^='#']");
+const homeSection = document.querySelector(".home");
+const siteHeader = document.querySelector(".head");
+
+document.querySelectorAll("a[href='#home']").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+
+    if (window.location.hash !== "#home") {
+      window.history.pushState(null, "", "#home");
+    }
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
+
+if (siteHeader) {
+  const updateHeaderOffset = () => {
+    document.documentElement.style.setProperty(
+      "--header-offset",
+      `${siteHeader.getBoundingClientRect().height}px`
+    );
+  };
+
+  updateHeaderOffset();
+  window.addEventListener("resize", updateHeaderOffset);
+}
+
 const navTargets = Array.from(navLinks)
-  .map((link) => ({
-    link,
-    section: document.querySelector(link.getAttribute("href")),
-  }))
+  .map((link) => {
+    const href = link.getAttribute("href");
+    return {
+      link,
+      section: href === "#home" ? homeSection : document.querySelector(href),
+    };
+  })
   .filter((target) => target.section !== null);
 const expertiseSection = document.querySelector("#expertise");
 const skillsLink = Array.from(navLinks).find(
@@ -127,7 +157,7 @@ if (
   pdfViewer &&
   pdfViewerFrame &&
   pdfViewerTitle &&
-  typeof pdfViewer.showModal === "function"
+  typeof pdfViewer.show === "function"
 ) {
   document.querySelectorAll("a[data-pdf-viewer]").forEach((link) => {
     link.addEventListener("click", (event) => {
